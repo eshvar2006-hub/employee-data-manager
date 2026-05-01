@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+</head>
+<body>
+
+<h1>Employee List</h1>
+
+<!-- Add Employee Form -->
+<h2>Add New Employee</h2>
+<form method="POST" action="/add">
+    Name: <input type="text" name="name" required><br><br>
+    Position: <input type="text" name="position" required><br><br>
+    Salary: <input type="text" name="salary" required><br><br>
+    <button type="submit">Add Employee</button>
+</form>
+
+<hr>
+
+<!-- Employee List -->
+<ul>
+{% for emp in employees %}
+<li>
+    {{ emp.name }} - {{ emp.position }} - {{ emp.salary }}
+    <a href="/edit/{{ emp._id }}">Edit</a> |
+    <a href="/delete/{{ emp._id }}">Delete</a>
+</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>
